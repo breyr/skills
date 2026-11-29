@@ -5,7 +5,7 @@ description: Review, tighten, and score a resume against real job postings using
 
 # Resume review
 
-Use a strong reasoning model for orchestration and lighter, faster subagents for the parallel recruiter passes.
+Ground every edit in verified deliverables and quantitative facts; run recruiter passes in fresh, zero-context subagents regardless of which model you use.
 
 ## Steps
 
@@ -17,7 +17,10 @@ Use a strong reasoning model for orchestration and lighter, faster subagents for
 
 2. **Build the claim ledger.** Before any edit, list each resume claim alongside the confirmed fact from the resume or user answers that supports it. Maintain an explicit **off-limits list** of tools, metrics, or scope the user did not do. Keep interview-screen details (such as clearance willingness, relocation, or outcome numbers the user does not have) off the page unless the user explicitly asks to include them.
 
-3. **Suggest pass (blind, no scoring).** Spawn one zero-context recruiter subagent per target role or posting in parallel. Give each subagent only the resume and its fetched posting (no prior conversation or earlier scores). Each subagent returns concrete edits (`current text -> replacement`) backed only by facts in the resume or claim ledger, plus separate questions for any missing facts. Do not score in these suggest subagents.
+3. **Suggest pass (blind, no scoring).** Spawn one zero-context recruiter subagent per target role or posting in parallel. Give each subagent only the resume and its fetched posting (no prior conversation or earlier scores). Each subagent returns concrete edits (`current text -> replacement`) backed only by facts in the resume or claim ledger, plus separate questions for any missing facts. Instruct every subagent to:
+   - Make job bullets **deliverable-oriented and quantitative**: focus on tangible things the candidate built, shipped, or owned, paired with real numbers, scale, latency, cost, or frequency—never vague responsibilities or buzzword fluff.
+   - Never invent deliverables or metrics; if a bullet is vague or unquantified, ask the user for the concrete output or number in the questions list instead.
+   - Do not score in these suggest subagents.
 
 4. **Group, rank, and pick.** Filter out suggestions that violate the claim ledger or off-limits list, then present the remaining suggestions to the user:
    - Group by category: **Framing & Domain Context**, **Ownership & Clarity**, **Conciseness & Repetition**, **Polish**.
@@ -26,13 +29,13 @@ Use a strong reasoning model for orchestration and lighter, faster subagents for
 
 5. **Apply, unslop, and check layout.**
    - Apply only the approved edits.
-   - Run the updated text through the `unslop` skill (note that `humanizer` can be installed and used as an option if the user wants an extra tone pass).
+   - Run the updated text through the `unslop` skill while preserving concrete deliverables and verified numbers (note that `humanizer` can be installed and used as an option if the user wants an extra tone pass).
    - Keep tense consistent: present tense for the current role, past tense for prior roles.
    - Deliver the updated resume in the user's desired output format and respect any length target set during intake. If the output is LaTeX (`.tex`) and a compiler is available, compile it and check for overfull lines.
 
 6. **Blind rescore and explained table.** Spawn fresh, zero-context recruiter subagents (one per target role, that have not seen earlier versions or suggestions) to score both the original (**Before**) and updated (**Now**) resumes from 1 to 10 on this rubric:
    - **Role fit:** how well skills, stack, and experience match the posting.
-   - **Impact & specificity:** concrete deliverables, scope, and outcomes versus generic duties.
+   - **Impact & specificity:** tangible deliverables, quantitative outcomes, and verified scope versus vague duties or fluff.
    - **Clarity & readability:** scannability, plain language, and lack of unexplained internal jargon.
    - **Red flags:** gaps, contradictions, fluff, or inflated claims (10 means none).
    - **Overall:** likelihood of passing the recruiter screen.
