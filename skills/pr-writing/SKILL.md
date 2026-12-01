@@ -36,26 +36,27 @@ repo's conventions first. Use the defaults below only where the repo is silent.
    subject rules. The description is a briefing a human or agent reviewer can
    scan in under a minute, with the diff open next to it. Summarize intent
    and behavior, not the file tree. Do not paste the commit messages together.
-   Aim for under about 40 lines. Use these `##` headings in order. Leave out
-   a heading that has nothing to say, except Scope and Verification:
-   - **Why:** the intent (problem and approach), 1 to 3 sentences.
-   - **What changed:** 1 to 3 short bullets on behavioral shifts only. Never
-     narrate file-by-file or list mechanical follow-through (imports, wiring,
-     renames, test scaffolding).
-   - **Review order:** only for large diffs (about 300+ lines or 5+ files).
-     Name where to start and the order to read (contracts, then core logic,
-     then wiring/tests), and call out any refactor-vs-behavior split so
-     reviewers skip mechanical noise.
-   - **Scope:** what the PR covers and what it leaves out.
-   - **Tradeoffs:** only rejected alternatives a reviewer would question.
-   - **Blast radius:** what it touches, what to look out for, and whether it
-     is a one-way door (migrations, public contracts).
-   - **Verification:** what was tested (each bullet is a real run and its
-     result) and what was not tested. For performance, one number as before
-     and after.
-   For a change of a few lines, Why and Verification are enough: skip What
-   changed when the title already says it. With several commits, the title
-   names the whole change, not the first commit.
+   Aim for under about 30 lines. Use these `##` headings in order, leaving out
+   `Changes` and `Watch out` when they have nothing new to add:
+   - **Summary:** 1 to 3 sentences on intent (the problem and approach), plus
+     a 1-line **Out of scope** note when helpful so reviewers do not flag
+     unrequested work. For large diffs (about 300+ lines or 5+ files), add
+     **Review order:** listing every file with non-trivial logic in reading
+     order (contracts, then core logic) and labeling the rest as mechanical
+     wiring or tests.
+   - **Changes:** 1 to 3 short bullets on behavioral shifts only, or a 3-line
+     ASCII flow diagram when control flow changed. Never narrate
+     file-by-file, never list mechanical follow-through (imports, wiring,
+     renames, test scaffolding), and never repeat `Summary` or `Watch out`.
+   - **Watch out:** non-obvious risks, behavior changes, rejected tradeoffs
+     a reviewer would question, or one-way-door changes (migrations, public
+     contracts).
+   - **Verification:** **Tested** (each bullet is a real run and its result,
+     explicitly noting if unit tests used mocks or fakes; for performance, one
+     number as before and after) and **Not tested** (explicit gaps or blind
+     spots).
+   For a change of a few lines, `Summary` and `Verification` are enough. With
+   several commits, the title names the whole change, not the first commit.
    Add a screenshot or video only when it proves a claim.
 5. **Check every claim against the diff.** Agent descriptions most often
    claim changes that were never made. Re-read the diff and, for each claim
@@ -97,20 +98,16 @@ grow it. A size cap is a follow-up.
 PR description:
 
 ```
-## Why
+## Summary
 Expired refresh tokens passed validation, so users stayed signed in
-after revocation. `refreshSession` now checks `expiresAt`.
+after revocation. `refreshSession` now checks `expiresAt` and returns
+401 `token_expired` instead of 200.
 
-## What changed
-- Reject tokens past `expiresAt` in `refreshSession`.
-- Return 401 with `token_expired` instead of 200.
-
-## Scope
-Covers the refresh endpoint only. Access-token checks are unchanged.
+**Out of scope:** Access-token checks are unchanged.
 
 ## Verification
-- `npm test auth`: 42 passed, including the new expired-token case.
-- Not tested: end-to-end login flow against staging OAuth.
+- **Tested:** `npm test auth`: 42 passed, including the new expired-token case (fake clock).
+- **Not tested:** End-to-end login flow against staging OAuth.
 ```
 
 ## Credit
