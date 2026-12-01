@@ -33,18 +33,26 @@ repo's conventions first. Use the defaults below only where the repo is silent.
    says why: the problem, why this approach, any known shortcoming. It does
    not restate the subject. Wrap at 72.
 4. **Write the PR title and description.** The title follows the commit
-   subject rules. The description is a briefing a reviewer reads in under a
-   minute, with the diff open next to it. Summarize the whole diff. Do not
-   paste the commit messages together. Aim for under about 40 lines. Use these
-   `##` headings in order. Leave out a heading that has nothing to say, except
-   Scope:
-   - **Why:** the problem and approach, 1 to 3 sentences.
-   - **What changed:** 1 to 3 short bullets.
+   subject rules. The description is a briefing a human or agent reviewer can
+   scan in under a minute, with the diff open next to it. Summarize intent
+   and behavior, not the file tree. Do not paste the commit messages together.
+   Aim for under about 40 lines. Use these `##` headings in order. Leave out
+   a heading that has nothing to say, except Scope and Verification:
+   - **Why:** the intent (problem and approach), 1 to 3 sentences.
+   - **What changed:** 1 to 3 short bullets on behavioral shifts only. Never
+     narrate file-by-file or list mechanical follow-through (imports, wiring,
+     renames, test scaffolding).
+   - **Review order:** only for large diffs (about 300+ lines or 5+ files).
+     Name where to start and the order to read (contracts, then core logic,
+     then wiring/tests), and call out any refactor-vs-behavior split so
+     reviewers skip mechanical noise.
    - **Scope:** what the PR covers and what it leaves out.
    - **Tradeoffs:** only rejected alternatives a reviewer would question.
-   - **Blast radius:** what it touches and whether that is safe.
-   - **Verification:** each bullet is a real run and its result. For
-     performance, one number as before and after.
+   - **Blast radius:** what it touches, what to look out for, and whether it
+     is a one-way door (migrations, public contracts).
+   - **Verification:** what was tested (each bullet is a real run and its
+     result) and what was not tested. For performance, one number as before
+     and after.
    For a change of a few lines, Why and Verification are enough: skip What
    changed when the title already says it. With several commits, the title
    names the whole change, not the first commit.
@@ -102,6 +110,7 @@ Covers the refresh endpoint only. Access-token checks are unchanged.
 
 ## Verification
 - `npm test auth`: 42 passed, including the new expired-token case.
+- Not tested: end-to-end login flow against staging OAuth.
 ```
 
 ## Credit
