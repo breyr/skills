@@ -21,8 +21,11 @@ loading this skill before any test is written.
 Detect the language from the files in play, then read the matching file in
 `references/`. Rules there override the generic defaults below.
 - TypeScript / JavaScript / React: `references/typescript-react.md`
+- C# / xUnit: `references/csharp-xunit.md`
 - No file for the language: use only the core rules here, say so, and offer
-  to draft `references/<language>.md` from what you learn in the repo.
+  to draft `references/<language>.md` from what you learn in the repo
+  (mapping the domain-rule grouping, condition+outcome naming, and
+  scenario-labeled parametrization below to that language's idioms).
 
 To add a language, create `references/<language>.md` and add a line above.
 
@@ -33,13 +36,19 @@ To add a language, create `references/<language>.md` and add a line above.
    folder and the existing mocks of the same module, and reuse what exists
    instead of writing a second copy. A mock used in two or more test files
    moves to one shared helper.
-2. Tell the user what you will test and what you are deliberately skipping,
-   and why, *before* writing.
+2. Present a 4-bucket test plan *before* writing:
+   - **Contracts**: core happy paths.
+   - **Boundaries & math**: exact cutoffs (paired, e.g. `N` and `N + 1`),
+     rounding, caps, empty/zero.
+   - **Rejections / no-ops**: invalid inputs, error paths, null/missing.
+   - **Skipping**: what you are deliberately leaving out, and why.
 3. Write the tests. Run them.
 4. Prove they can fail: break the code on purpose (flip a condition),
    confirm a test goes red, then restore it. A test that cannot fail is noise.
    Skip this under TDD, where the red run before the fix is the proof.
-5. Report: covered, skipped, what was mocked and why.
+5. Report: covered, skipped, what was mocked and why, plus a cold-review
+   check (confirm no vague matchers on deterministic values, no unpaired
+   boundaries in `it.each`, and no spy/mock assertions without outcome checks).
 
 ## Where tests live
 - Mirror the source tree. Tests sit in a test root (`tests/`) with the same
@@ -90,7 +99,12 @@ Prefer, in order:
 - Reset mocks, clocks, and globals between tests. Never real-sleep.
 
 ## Structure and style
-- One behavior per test, named as behavior (`rejects an expired token`).
+- Group tests by domain rule or area (`describe` blocks, nested test classes,
+  or subtest groups) so the suite reads like a feature map when returning
+  cold and rule-specific setup or mocks stay local.
+- One behavior per test, named with condition + exact outcome (`rejects an
+  expired token`, `given shipped after 24h, deducts 15% fee`,
+  `Given_expired_promo_Returns_zero_discount`).
 - Arrange / Act / Assert, visibly separated. Setup lives in the test or a
   small named factory, not a distant shared fixture.
 - No logic in tests: no loops, ifs, or expected values computed with the
@@ -101,12 +115,17 @@ Prefer, in order:
   random IDs the test never reads are fine, but never persist one to a
   database. DB rows use fixed, known IDs so they can be asserted on and
   cleaned up.
-- Parametrize the same behavior over many inputs; don't copy-paste.
+- Parametrize when 3 or more cases share the same assertion shape (`it.each`,
+  `[Theory]`, `@pytest.mark.parametrize`, table-driven subtests); include a
+  `case`/`scenario` label as the first field and keep boundary pairs together
+  so gaps are obvious at a glance.
 - Fast. A test needing a real browser, server, or database is another kind
   of test: say so and keep it separate.
 - Readable beats DRY. Some duplication in tests is fine.
 
 ## Teaching mode
-If the user wants to learn, write one test, explain the choice, then have
-them draft the next from the same pattern and review theirs. Do not dump a
-whole suite.
+If the user wants to learn (or asks for reps):
+- **Planning rep:** let the user draft the 4-bucket plan first, then review
+  what they caught and what is missing before writing tests.
+- **Writing rep:** write one test, explain the choice, then have them draft
+  the next from the same pattern and review theirs. Do not dump a whole suite.

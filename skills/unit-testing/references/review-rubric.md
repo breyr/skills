@@ -18,3 +18,11 @@ smallest fix. Verify a suspected category-1 finding by breaking the code
 and confirming the test stays green before reporting it as one.
 
 Do not rewrite tests the user did not ask you to touch. Report, then offer.
+
+## Cold-review quick scan (human PR check)
+Flag these explicitly when reviewing tests so they stand out in a cold skim:
+- **Vague matchers on deterministic outputs:** `toBeTruthy`, `toBeDefined`,
+  `toBeLessThan`, `toBeGreaterThan` where an exact `.toEqual(...)` is possible.
+- **Unpaired boundaries in `it.each`:** e.g., `1001` tested without `1000`.
+- **Spy-only assertions:** `toHaveBeenCalled*` without verifying the
+  observable return value or side effect.
