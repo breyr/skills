@@ -100,6 +100,7 @@ re-run the script.
 | Catch up after time away | `catchup` | `/catchup` only |
 | Stop mid-task so a fresh agent can resume | `pause-safely` | `/pause-safely` only; commits and writes a note |
 | Log where I am for tomorrow | `wrap-up` | auto or `/wrap-up`; writes a note after you approve |
+| Be quizzed to mastery on a topic, Socratic-style | `socratic-tutor` | auto or `/socratic-tutor` |
 | Plan or review a multi-session learning goal | `create-learning-path`, `run-learning-retrospective` | auto or by name |
 
 "Auto" means Claude can load the skill when your request matches its
@@ -141,13 +142,19 @@ description. "Only" skills are never loaded on their own.
 ### Learning
 - `create-learning-path`: milestone-based learning roadmap with practice checkpoints.
 - `run-learning-retrospective`: review progress after a milestone and adjust the plan.
+- `socratic-tutor`: teach a topic to mastery by asking questions: a diagnostic, a 0-5 skill map, spaced review, and a final assessment.
 
 ## Credits
 `why`, `teach`, `blast-radius`, `architect`, `plan-chunks`, `interrogate`, `in-your-own-words`, `sharpen`, `pause-safely`, `catchup`, `pr-writing`, and `unslop`
 are adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 `how` is adapted from [poteto/how](https://github.com/poteto/how), and the two
 learning skills from the [cursor/plugins `teaching`](https://github.com/cursor/plugins/tree/main/teaching)
-plugin (MIT). Each skill's own `## Credit` section links its source, and [`NOTICE`](NOTICE)
+plugin (MIT). `rules/scope.md` borrows the reuse ladder from
+[Ponytail](https://github.com/DietrichGebert/ponytail) (MIT), and `pr-writing`
+borrows subject and body guidance from Google's
+[Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html)
+(CC BY 3.0). `socratic-tutor` is copied from Jane Street's
+[agent_skills](https://github.com/janestreet/agent_skills) (MIT). Each skill's own `## Credit` section links its source, and [`NOTICE`](NOTICE)
 holds the upstream copyright notices and license text.
 
 ## Example workflow
@@ -188,7 +195,7 @@ Always-on agent rules (not skills). The install script symlinks each
 `rules/*.md` and each docs directory `rules/<name>/` into `~/.claude/rules/`,
 which Claude Code loads every session.
 - `rules/no-excuses` (plus `rules/no-excuses/typescript.md` for TS/JS; human docs in [`docs/no-excuses.md`](docs/no-excuses.md)): agents may not use comments (TODO, "for now", suppressions, dead code) as an excuse to skip real work; a paragraph-long explanatory comment means fix the code instead.
-- `rules/scope`: search for an existing helper before writing one, and change only what was asked (no drive-by refactors, speculative features, or defensive code the types already rule out).
+- `rules/scope`: walk a reuse ladder (does it need to exist, then the repo, the standard library, installed dependencies) before writing new code, finish every caller and test the change breaks, and change only what was asked (no drive-by refactors, speculative features, or defensive code the types already rule out).
 - `rules/tdd`: every fix and feature starts with a failing test, shown red then green; no cheap test path means say so and ask.
 
 ## Checks

@@ -1,8 +1,8 @@
 Third-party notices
 
-Parts of this repository are adapted from the MIT-licensed works below. Each
-skill's own "Credit" section names its source. The license text for all three
-is the same and follows the list.
+Parts of this repository are adapted from the works below. Each skill's own
+"Credit" section names its source. Works 1-4 and 6 are MIT-licensed; their
+license text is the same and follows the list. Work 5 is under CC BY 3.0.
 
 1. pstack, https://github.com/cursor/plugins/tree/main/pstack
    Copyright (c) 2026 Lauren Tan
@@ -17,6 +17,20 @@ is the same and follows the list.
 3. teaching, https://github.com/cursor/plugins/tree/main/teaching
    Copyright (c) 2026 Cursor
    Adapted in: create-learning-path, run-learning-retrospective.
+
+4. Ponytail, https://github.com/DietrichGebert/ponytail
+   Copyright (c) 2026 DietrichGebert
+   Adapted in: rules/scope.md.
+
+5. Writing good CL descriptions, Google Engineering Practices,
+   https://google.github.io/eng-practices/review/developer/cl-descriptions.html
+   By Google (https://github.com/google/eng-practices). Licensed under CC BY 3.0,
+   https://creativecommons.org/licenses/by/3.0/
+   Adapted (condensed and reworded) in: pr-writing.
+
+6. agent_skills, https://github.com/janestreet/agent_skills
+   Copyright (c) 2026 Jane Street Group, LLC
+   Copied in: socratic-tutor.
 
 MIT License
 

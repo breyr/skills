@@ -27,11 +27,20 @@ repo's conventions first. Use the defaults below only where the repo is silent.
    of one concern, such as the test and then the fix.
 3. **Write the commit message.** Subject: imperative mood, about 50
    characters (72 at most), no trailing period, names the real symbol or file
-   when one carries the change. With no clear repo style, use Conventional
-   Commits: `type(scope): subject` (feat, fix, docs, refactor, test, chore,
-   perf). Add a body only when the subject cannot carry the reason. The body
-   says why: the problem, why this approach, any known shortcoming. It does
-   not restate the subject. Wrap at 72.
+   when one carries the change. The subject must stand alone: someone
+   skimming `git log` years from now should know what this change did
+   without opening it. Vague subjects fail that test: "Fix bug", "Fix
+   build", "Add patch", "Phase 1", "Move code from A to B", "Add convenience
+   functions". Name which bug, which build, what moved and why. Keep tags
+   (`[auth]`, `#perf`) short and few in the subject; put the rest in the
+   body. With no clear repo style, use Conventional Commits:
+   `type(scope): subject` (feat, fix, docs, refactor, test, chore, perf).
+   Add a body only when the subject cannot carry the reason. The body says
+   why: the problem, why this approach, decisions the code does not show,
+   and any known shortcoming. It does not restate the subject. When it links
+   a ticket, design doc, or benchmark, also state the point that matters in
+   a sentence, since the link may break or be private to later readers.
+   Wrap at 72.
 4. **Write the PR title and description.** The title follows the commit
    subject rules. The description is a briefing a human or agent reviewer can
    scan in under a minute, with the diff open next to it. Summarize intent
@@ -65,7 +74,9 @@ repo's conventions first. Use the defaults below only where the repo is silent.
    were not run, write "not run". If a suite already fails for reasons the
    change does not touch, give the passing count before and after in one line,
    name the one cause you checked, and say what you did not check. Run this
-   check again after review changes the code.
+   check again after review changes the code, and before merge: if the
+   change grew, shrank, or changed approach in review, rewrite the title and
+   summary to match what will land.
 6. **Clean the prose.** Run the `unslop` skill on the commit message, PR
    title, and PR body. Leave the commit subject's `type(scope):` form alone,
    and keep real symbol and file names. If the rewrite changes what a sentence
@@ -112,4 +123,6 @@ after revocation. `refreshSession` now checks `expiresAt` and returns
 
 ## Credit
 
-Adapted from [pstack `opening a pr`](https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode/playbooks/opening-a-pr.md) and [pstack `technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing) by Lauren Tan (MIT), reworked for Claude Code. See `NOTICE` in the repo root.
+Adapted from [pstack `opening a pr`](https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode/playbooks/opening-a-pr.md) and [pstack `technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing) by Lauren Tan (MIT), reworked for Claude Code. Subject and body guidance
+also adapted from Google's [Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html)
+(CC BY 3.0). See `NOTICE` in the repo root.
