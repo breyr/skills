@@ -92,6 +92,7 @@ re-run the script.
 | Check a design doc against the code | `design-doc-review` | auto or `/design-doc-review` |
 | Get ready to defend an old design doc | `design-doc-refresh` | auto or `/design-doc-refresh` |
 | Know what a change could break | `blast-radius` | auto or `/blast-radius` |
+| Make the agent predict a result before it runs, then check | `predict-then-compare` | auto or `/predict-then-compare` |
 | Write, review, or trim tests | `unit-testing` | auto or `/unit-testing` |
 | Try to break a finished change | `interrogate` | auto or `/interrogate` |
 | Write a commit message or PR description | `pr-writing` | auto or `/pr-writing`; follows repo conventions |
@@ -122,6 +123,7 @@ description. "Only" skills are never loaded on their own.
 
 ### Verify
 - `blast-radius`: what a change could break outside the diff, with the safety claim proven by running code.
+- `predict-then-compare`: write a concrete prediction before a run that matters (exit code, which tests fail, key output), then run and compare item by item; any mismatch stops the task until the wrong assumption is explained.
 - `interrogate`: independent adversaries try to break a diff; only findings a re-run proves are reported.
 - `unit-testing`: language-agnostic unit-testing core (behavior over implementation, minimal mocking, no trivial tests) with per-language rules in `references/` (TS/React today), plus impact analysis of a change on existing tests.
 
